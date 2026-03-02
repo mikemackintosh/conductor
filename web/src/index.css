@@ -1,0 +1,208 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --bg-primary: #FAFBFC;
+    --bg-secondary: #F4F5F7;
+    --bg-tertiary: #EBEEF0;
+    --surface: #FFFFFF;
+    --surface-hover: #F7F8F9;
+    --border: #D1D9DE;
+    --border-secondary: #B8C4CB;
+    --text-primary: #1A1D1F;
+    --text-secondary: #6B7280;
+    --text-tertiary: #9CA3AF;
+    --accent: #48D597;
+    --accent-hover: #2BB87A;
+  }
+
+  .dark {
+    --bg-primary: #080F11;
+    --bg-secondary: #0C1416;
+    --bg-tertiary: #101B1E;
+    --surface: #141F22;
+    --surface-hover: #1A282C;
+    --border: #1E3136;
+    --border-secondary: #2A4249;
+    --text-primary: #F1F5F9;
+    --text-secondary: #94A3B8;
+    --text-tertiary: #64748B;
+    --accent: #48D597;
+    --accent-hover: #76E1B1;
+  }
+
+  * {
+    @apply border-[var(--border)];
+  }
+
+  body {
+    @apply bg-[var(--bg-primary)] text-[var(--text-primary)] antialiased;
+    font-feature-settings: "cv11", "ss01";
+  }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: var(--bg-secondary);
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: var(--border-secondary);
+    border-radius: 4px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--text-tertiary);
+  }
+
+  /* Selection */
+  ::selection {
+    background: rgba(72, 213, 151, 0.3);
+  }
+}
+
+@layer components {
+  /* Button styles */
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 px-4 py-2 text-sm font-medium rounded-md transition-all duration-150;
+    @apply focus:outline-none focus:ring-2 focus:ring-accent/50 focus:ring-offset-2 focus:ring-offset-[var(--bg-primary)];
+  }
+
+  .btn-primary {
+    @apply bg-accent text-oxide-bg hover:bg-accent-hover;
+  }
+
+  .btn-secondary {
+    @apply bg-[var(--surface)] text-[var(--text-primary)] border border-[var(--border)] hover:bg-[var(--surface-hover)] hover:border-[var(--border-secondary)];
+  }
+
+  .btn-ghost {
+    @apply text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--surface)];
+  }
+
+  .btn-sm {
+    @apply px-3 py-1.5 text-xs;
+  }
+
+  .btn-icon {
+    @apply p-2;
+  }
+
+  /* Card styles */
+  .card {
+    @apply bg-[var(--surface)] border border-[var(--border)] rounded-lg;
+  }
+
+  .card-hover {
+    @apply hover:border-[var(--border-secondary)] hover:bg-[var(--surface-hover)] transition-all duration-150;
+  }
+
+  /* Badge styles */
+  .badge {
+    @apply inline-flex items-center px-2 py-0.5 text-xs font-medium rounded;
+  }
+
+  .badge-success {
+    @apply bg-accent/10 text-accent;
+  }
+
+  .badge-warning {
+    @apply bg-warning/10 text-warning;
+  }
+
+  .badge-error {
+    @apply bg-error/10 text-error;
+  }
+
+  .badge-info {
+    @apply bg-info/10 text-info;
+  }
+
+  .badge-neutral {
+    @apply bg-[var(--bg-tertiary)] text-[var(--text-secondary)];
+  }
+
+  /* Input styles */
+  .input {
+    @apply w-full px-3 py-2 text-sm bg-[var(--bg-secondary)] border border-[var(--border)] rounded-md;
+    @apply placeholder:text-[var(--text-tertiary)];
+    @apply focus:outline-none focus:ring-2 focus:ring-accent/50 focus:border-accent;
+    @apply transition-all duration-150;
+  }
+
+  /* Status indicator */
+  .status-dot {
+    @apply w-2 h-2 rounded-full;
+  }
+
+  .status-dot-running {
+    @apply bg-accent animate-pulse-slow;
+  }
+
+  .status-dot-stopped {
+    @apply bg-[var(--text-tertiary)];
+  }
+
+  .status-dot-error {
+    @apply bg-error;
+  }
+
+  /* Code block */
+  .code-block {
+    @apply font-mono text-xs bg-[var(--bg-secondary)] rounded-md p-3 overflow-x-auto;
+    @apply border border-[var(--border)];
+  }
+
+  /* Sidebar nav item */
+  .nav-item {
+    @apply flex items-center gap-3 px-3 py-2 text-sm rounded-md transition-all duration-150;
+    @apply text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--surface)];
+  }
+
+  .nav-item-active {
+    @apply bg-accent/10 text-accent hover:bg-accent/15;
+  }
+
+  /* Table styles */
+  .table-header {
+    @apply text-xs font-medium text-[var(--text-tertiary)] uppercase tracking-wider;
+  }
+
+  .table-cell {
+    @apply py-3 px-4 text-sm;
+  }
+
+  .table-row {
+    @apply border-b border-[var(--border)] hover:bg-[var(--surface-hover)] transition-colors;
+  }
+}
+
+@layer utilities {
+  .text-primary {
+    color: var(--text-primary);
+  }
+
+  .text-secondary {
+    color: var(--text-secondary);
+  }
+
+  .text-tertiary {
+    color: var(--text-tertiary);
+  }
+
+  .bg-surface {
+    background-color: var(--surface);
+  }
+
+  .border-default {
+    border-color: var(--border);
+  }
+}

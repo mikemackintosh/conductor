@@ -1,0 +1,70 @@
+# Conductor Configuration
+# Copy this file to ~/.conductor/config.toml
+
+[server]
+# Dashboard server address
+address = "127.0.0.1:18080"
+
+[proxy]
+# Enable MITM proxy for API monitoring
+enabled = false
+
+# Proxy server address
+address = "127.0.0.1:18081"
+
+# Intercept HTTPS traffic (requires trusting Conductor CA)
+intercept = true
+
+# Hosts to intercept (empty = default AI API hosts)
+hosts = [
+    "api.anthropic.com",
+    "api.openai.com",
+    "generativelanguage.googleapis.com"
+]
+
+[monitoring]
+# Monitoring level: "full" (capture all), "metadata" (timestamps, sizes), "off"
+level = "full"
+
+# Mask secrets in output (API keys, tokens, etc.)
+mask_secrets = true
+
+[tools.claude]
+# Path to the Claude CLI binary (or just the command name if in PATH)
+path = "claude"
+
+# Environment variables to inject into the process
+# Note: Claude Code can also use OAuth - set auth_type = "oauth" if using that
+env = ["ANTHROPIC_API_KEY"]
+
+# Authentication type: "api_key", "oauth", or "auto" (detect automatically)
+auth_type = "auto"
+
+[tools.gemini]
+path = "gemini"
+env = ["GOOGLE_API_KEY"]
+auth_type = "api_key"
+
+[tools.codex]
+path = "codex"
+env = ["OPENAI_API_KEY"]
+auth_type = "api_key"
+
+[secrets]
+# Secrets provider: "env", "vault", "1password"
+provider = "env"
+
+# Prefix for environment variable lookups (e.g., CONDUCTOR_SECRET_)
+env_prefix = ""
+
+[secrets.vault]
+# HashiCorp Vault configuration (if using vault provider)
+address = "http://127.0.0.1:8200"
+path = "secret/conductor"
+mount = "secret"
+# token = "" # Set via VAULT_TOKEN env var instead
+
+[secrets.onepassword]
+# 1Password configuration (if using 1password provider)
+# vault = "Private"  # Optional: specific vault to use
+# account = ""       # Optional: specific account

@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <!-- Required to install system extensions -->
+    <key>com.apple.developer.system-extension.install</key>
+    <true/>
+
+    <!-- App sandbox (can be disabled for development) -->
+    <key>com.apple.security.app-sandbox</key>
+    <false/>
+
+    <!-- Required for network content filter -->
+    <key>com.apple.developer.networking.networkextension</key>
+    <array>
+        <string>content-filter-provider-systemextension</string>
+    </array>
+
+    <!-- App Groups for IPC with extension -->
+    <key>com.apple.security.application-groups</key>
+    <array>
+        <string>$(TeamIdentifierPrefix)com.conductor.shared</string>
+    </array>
+</dict>
+</plist>
